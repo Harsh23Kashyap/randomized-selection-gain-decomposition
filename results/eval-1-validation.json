@@ -1,0 +1,163 @@
+{
+  "validator": "validate/validate_eval.py",
+  "inputs": {
+    "results/runs/eval-1/progress.jsonl": "bfd40ffc9ee1cc8cda969968cd0f971ae60a55a166b57117d3821e70aaafa4e8",
+    "results/runs/eval-1/summary.json": "4aaaad30dfadca670fa42a29b3429482e53b6ac7a63747fe7d66a7082424ce7c",
+    "private/code/lottery/data/SwissNSFData/manski_bounds_sparse.csv": "dd675c03faba28d21d8e95c243022a7d06f2a9d1488f8e3843fb2d814b8f87c9"
+  },
+  "passed": true,
+  "checks": [
+    {
+      "name": "summary rows equal progress.jsonl rows, same order",
+      "ok": true,
+      "detail": "30 vs 30"
+    },
+    {
+      "name": "cohort membership is iter 1 to 5 of each density, in file order",
+      "ok": true,
+      "detail": "30 distinct of 30 expected"
+    },
+    {
+      "name": "no development (iter 0) or held-back (iter 6 to 9) set used",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "each cohort set has 353 proposals in the input file",
+      "ok": true,
+      "detail": "30 of 30"
+    },
+    {
+      "name": "W values lie in [0, 1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MERIT worst case >= Swiss NSF and flattened rule (MERIT is the max-min optimum)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "gain = W_merit - W_swiss per set",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R recomputed from W values equals stored R per set",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "n_sets count",
+      "ok": true,
+      "detail": "30 reported, 30 rows"
+    },
+    {
+      "name": "n_with_gain count",
+      "ok": true,
+      "detail": "30 reported, 30 recomputed"
+    },
+    {
+      "name": "6 strata of 5 sets",
+      "ok": true,
+      "detail": "{0.6: 5, 0.65: 5, 0.7: 5, 0.75: 5, 0.8: 5, 0.85: 5}"
+    },
+    {
+      "name": "stratified mean R recomputed",
+      "ok": true,
+      "detail": "0.6827416155354183 vs 0.6827416155354183"
+    },
+    {
+      "name": "95 % bootstrap interval recomputed",
+      "ok": true,
+      "detail": "[0.5353059946472921, 0.8144805730770579] vs [0.5353059946472921, 0.8144805730770579]"
+    },
+    {
+      "name": "verdict follows the protocol rule",
+      "ok": true,
+      "detail": "rule gives refuted"
+    },
+    {
+      "name": "seed and resample count match the protocol",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "input CSV sha256 matches PROTOCOL.md",
+      "ok": true,
+      "detail": "dd675c03faba28d21d8e95c243022a7d06f2a9d1488f8e3843fb2d814b8f87c9"
+    },
+    {
+      "name": "sealed files unchanged since the seal",
+      "ok": true,
+      "detail": "7 of 7 match"
+    },
+    {
+      "name": "run receipt: exit 0 and same input hash",
+      "ok": true
+    }
+  ],
+  "corruption_tests": [
+    {
+      "name": "swap two rows in both files",
+      "rejected": true,
+      "failed_checks": [
+        "cohort membership is iter 1 to 5 of each density, in file order",
+        "95 % bootstrap interval recomputed"
+      ]
+    },
+    {
+      "name": "change one flattened-rule W by 0.01",
+      "rejected": true,
+      "failed_checks": [
+        "R recomputed from W values equals stored R per set",
+        "stratified mean R recomputed",
+        "95 % bootstrap interval recomputed"
+      ]
+    },
+    {
+      "name": "replace a cohort set with a development set",
+      "rejected": true,
+      "failed_checks": [
+        "cohort membership is iter 1 to 5 of each density, in file order",
+        "no development (iter 0) or held-back (iter 6 to 9) set used"
+      ]
+    },
+    {
+      "name": "flip the verdict label",
+      "rejected": true,
+      "failed_checks": [
+        "verdict follows the protocol rule"
+      ]
+    },
+    {
+      "name": "flip one row's density label",
+      "rejected": true,
+      "failed_checks": [
+        "cohort membership is iter 1 to 5 of each density, in file order",
+        "6 strata of 5 sets",
+        "stratified mean R recomputed",
+        "95 % bootstrap interval recomputed"
+      ]
+    }
+  ],
+  "recomputed": {
+    "primary_endpoint": 0.6827416155354183,
+    "ci95": [
+      0.5353059946472921,
+      0.8144805730770579
+    ],
+    "verdict": "refuted",
+    "n_sets": 30,
+    "n_with_gain": 30,
+    "mean_R_by_density": {
+      "0.6": 0.48290922747291054,
+      "0.65": 0.6135404657395873,
+      "0.7": 0.6,
+      "0.75": 0.8000000000000039,
+      "0.8": 0.8000000000000018,
+      "0.85": 0.8000000000000066
+    }
+  },
+  "not_checked": "W values were not recomputed from the intervals: that needs the worst-case oracle, which this validator does not reimplement (time box)."
+}

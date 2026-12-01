@@ -1,0 +1,24 @@
+{
+ "source": "results/runs/eval-1/summary.json",
+ "n_sets": 30,
+ "n_R_zero": 7,
+ "n_R_one": 15,
+ "n_R_between": 8,
+ "mean_gain_R_zero": 0.12869037101804118,
+ "mean_gain_R_one": 0.05100934257852372,
+ "mean_gain_all": 0.0756392309629217,
+ "gain_weighted_R": 0.5034873791763025,
+ "spearman_density_R": {
+  "rho": 0.4936578708954174,
+  "p": 0.005566113679881691
+ },
+ "cuts_range": [
+  146,
+  347
+ ],
+ "iterations_range": [
+  3,
+  10
+ ],
+ "note": "exploratory, computed after the sealed run; gain_weighted_R and the R = 0 / R = 1 counts were not in the protocol"
+}

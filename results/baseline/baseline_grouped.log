@@ -1,0 +1,28 @@
+{
+  "n": 353,
+  "k": 106,
+  "worst_case_utility": {
+    "deterministic": 0.9339622641509434,
+    "swiss_nsf": 0.9390420899854861,
+    "merit": 0.9433962264150944
+  },
+  "merit_shares": {
+    "accept_pct": 29.46175637393768,
+    "random_pct": 2.26628895184136
+  },
+  "swiss_shares": {
+    "accept_pct": 28.045325779036826,
+    "random_pct": 3.68271954674221
+  },
+  "merit_p_range_random": [
+    0.25,
+    0.25
+  ],
+  "swiss_band_p": 0.5384615384615384,
+  "merit_info": {
+    "iterations": 30,
+    "cuts": 219,
+    "groups": 262
+  },
+  "merit_seconds": 0.21205401420593262
+}

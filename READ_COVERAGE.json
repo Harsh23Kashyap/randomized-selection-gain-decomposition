@@ -1,0 +1,57 @@
+{
+  "paper": {
+    "title": "A Principled Approach to Randomized Selection under Uncertainty: Applications to Peer Review and Grant Funding",
+    "version": "arXiv 2506.19083v3",
+    "url": "https://arxiv.org/abs/2506.19083v3",
+    "pdf_sha256": "111264978bd4a05d9578dd1a4a949e8a81faa437eb759999a07593cc8a2fae56"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Background and Approach (2.1 Existing Deployments, 2.2 Our Approach)",
+    "3 Problem Formulation",
+    "4 Efficient Algorithm (4.1 Polynomial Time Algorithm, 4.2 Practical Algorithm, 4.3 Enforcing Ex Post Validity, 4.4 Full Algorithm)",
+    "6 Experiments (6.1 Comparison of Methods, 6.2 Computational Efficiency, 6.3 Case Studies)",
+    "7 Related Work",
+    "8 Discussion (Limitations, Future work)"
+  ],
+  "pages_total": 34,
+  "pages_read": 16,
+  "pages_skimmed": 18,
+  "pages_read_list": "1-10, 14-19",
+  "pages_skimmed_list": "11-13 (5 Axiomatic Comparison), 20-23 (References), 24-34 (Appendices A to F)",
+  "figures_total": 11,
+  "figures_inspected": [
+    "Figure 3 (page 16): expected utility and worst-case utility bars, inspected as an image and as its pgfplots source",
+    "Figure 4 (page 17): linear miscalibration ablation, inspected as an image",
+    "Figure 5 (page 17): worst-case utility over Manski intervals vs sparsity, inspected as an image",
+    "Table 1 (page 18): marginal probabilities by MERIT and Swiss NSF, read from LaTeX source"
+  ],
+  "code": {
+    "repo": "https://github.com/akgoldberg/lottery",
+    "commit": "da1b354a2569558a4b3d97d2d22ee727611bc6cf",
+    "license": "none (no LICENSE file); private use only",
+    "files_read": [
+      {"path": "README.md", "lines": 30},
+      {"path": "requirements.txt", "lines": 5},
+      {"path": "algorithm/merit.py", "lines": 140},
+      {"path": "experiments/generate_intervals.py", "lines": 24},
+      {"path": "experiments/dataset_sims.py", "lines": 60},
+      {"path": "data/SwissNSFData/README.md", "lines": 12}
+    ]
+  },
+  "excluded": [
+    {"path": "data/ConferenceReviewData/", "reason": "NeurIPS and ICLR results are not reproduced"},
+    {"path": "experiments/synthetic_sims.py", "reason": "probabilistic-model experiment is not the chosen result"},
+    {"path": "misc/", "reason": "exploratory notebooks outside the reproduced path"},
+    {"path": "algorithm/merit.py lines 141-423", "reason": "not yet read; to be read before the reimplementation is checked against it"},
+    {"path": "algorithm/full_LP.py", "reason": "not read in this stage"}
+  ],
+  "open_questions": [
+    "Which interval columns feed Figure 3b for Swiss NSF: the 50% intervals (ll/hh are 90%)? load_swiss_nsf returns 50% intervals as 'intervals', which dataset_sims.py passes in; confirm against Appendix B.",
+    "How is the worst-case utility in Figure 3b normalised: the LP value v divided by k = 106?",
+    "Manski intervals: the median aggregation and imputation range used to build manski_intervals.csv are not in the files read; check data/SwissNSFData/manski_bounds.ipynb.",
+    "Does the Zenodo votes file contain reviewer or applicant identifiers?"
+  ]
+}

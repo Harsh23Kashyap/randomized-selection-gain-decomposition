@@ -1,0 +1,7 @@
+# structural numbers: arXiv id and version, Zenodo record id
+2506.19083
+4531160
+# CC BY 4.0 license version; 0 as the bottom of the share scale
+2506
+4.0
+0

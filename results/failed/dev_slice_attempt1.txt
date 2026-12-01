@@ -1,0 +1,2 @@
+dev_slice attempt 1 (single cut per iteration) killed by me after about 8 minutes of CPU with no set finished; replaced by multi-cut solver
+dev_slice attempt 2 (multi-cut, per-proposal variables) hit a 300 s timeout with no set finished; replaced by grouped variables

@@ -1,0 +1,13 @@
+{
+  "ran": true,
+  "command": "environment/.venv/bin/python scripts/run_protocol.py eval-1",
+  "started": "2026-12-01T22:03:50+05:30",
+  "finished": "2026-12-01T22:03:56+05:30",
+  "exit_code": 0,
+  "outputs": [
+    "results/runs/eval-1.receipt.json.gz",
+    "results/runs/eval-1/progress.jsonl",
+    "results/runs/eval-1/summary.json"
+  ],
+  "receipts": 1
+}

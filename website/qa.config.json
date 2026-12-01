@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-080-docket"],
+  "steps": [
+    {"name": "choose case A density 0.65 draw 2", "actions": [{"select": ["#case-a", "d0.65-2"]}], "expect": [{"text": ["#head-a", "density 0.65, draw 2"]}, {"text": ["#reading", "keeps none of the gain"]}]},
+    {"name": "choose case B density 0.85 draw 5", "actions": [{"select": ["#case-b", "d0.85-5"]}], "expect": [{"text": ["#head-b", "density 0.85, draw 5"]}, {"count": ["#case-rows tr", 5]}]},
+    {"name": "open methods and limits", "actions": [{"click": "details:first-of-type summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

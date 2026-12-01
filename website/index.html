@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Where MERIT's gain over the Swiss NSF lottery comes from</title>
+  <meta name="description" content="An independent study of MERIT, a randomized selection rule for grant funding: what the paper showed on the Swiss NSF call, what we reproduced, and where the worst-case gain comes from on sparse interval sets.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study, MERIT (Goldberg, Fanti, Shah)</p>
+  </header>
+  <main id="main">
+    <section class="lede" aria-labelledby="title">
+      <h1 id="title">Where does MERIT's worst-case gain over the Swiss NSF lottery come from?</h1>
+      <p class="question">MERIT picks funding probabilities that do best in the worst case over every ranking the reviewers' intervals allow. It beats the Swiss NSF partial lottery. This study asks which part of the rule carries that gain: the way it splits chances inside the Swiss NSF lottery band, or the proposals it moves into or out of that band.</p>
+      <div class="lede-grid">
+        <div class="sheet">
+          <h2>What the paper showed, Swiss NSF 2020 call</h2>
+          <p>On 353 proposals with k = 106 funded, worst-case utility is 0.934 for deterministic top-k, 0.939 for the Swiss NSF rule and 0.943 for MERIT. Our reimplementation reproduced all three.</p>
+        </div>
+        <div class="sheet">
+          <h2>Our finding, 30 sparse interval sets from the same call</h2>
+          <p>MERIT beats the Swiss NSF rule on 30 of 30 sets. Flattening MERIT's split inside the band keeps 0.683 of its gain on average (95 % interval 0.535 to 0.814), so on a typical set most of the gain comes from moving proposals into or out of the band.</p>
+          <p class="muted">Control: the Swiss NSF rule on the same intervals. MERIT's mean gain over it is 0.0756 per set.</p>
+        </div>
+      </div>
+      <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+      <div id="error" class="sheet" hidden>
+        <p>The saved results could not be loaded. The file may be missing or damaged, or the connection dropped.</p>
+        <button id="retry" type="button">Retry</button>
+      </div>
+      <div id="app" hidden>
+        <p class="saved">Saved case: <span id="saved-case">none</span></p>
+        <p><a class="action" href="#docket">Open the case docket</a></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="paper-h">
+      <h2 id="paper-h">The paper</h2>
+      <h3>What it set out to do</h3>
+      <p>Funders and conferences rank proposals with noisy reviews. When two proposals cannot be told apart, the Swiss NSF draws lots among a band of them at the funding line. The paper asks for a rule that picks funding probabilities in a principled way, using only the interval each proposal's quality is known to lie in.</p>
+      <h3>Its method in plain terms</h3>
+      <p>MERIT treats the intervals as the only knowledge. Any ranking consistent with them could be the true one. It chooses the probabilities that maximise the expected share of the true top k funded under the least favourable such ranking, and solves this as a linear program with cutting planes.</p>
+      <h3>What we reproduced, Swiss NSF 2020 intervals</h3>
+      <p>I reimplemented the separation oracle, the cutting-plane solve and the Swiss NSF rule from the paper's pseudocode, with an open solver in place of the commercial one. The Figure 3b worst-case utilities came out at 0.934, 0.939 and 0.943 for Deterministic, Swiss NSF and MERIT, equal to the paper. The Swiss NSF row of Table 1 matched.</p>
+      <p>MERIT's Table 1 shares did not reproduce: 29.5 % accepted and 2.3 % randomised here, against 28.3 % and 3.4 % in the paper. The worst-case program has many optimal probability vectors with the same value, and I did not reimplement the ex post validity step. Worst-case values, which our study uses, are unique.</p>
+    </section>
+
+    <section aria-labelledby="study-h">
+      <h2 id="study-h">Our study</h2>
+      <h3>The extension</h3>
+      <p>On each set I built a flattened rule: proposals inside the Swiss NSF lottery band get the band mean of MERIT's probabilities, and every proposal outside the band keeps MERIT's value. The share of MERIT's gain this rule keeps says where the gain lives. A share near 1 means the gain sits outside the band; near 0 means it sits in the split inside the band. The hypothesis, sealed before the run, was that the in-band split carries most of the gain (interval below 0.5).</p>
+      <h3>Result on 30 sparse interval sets</h3>
+      <p>The flattened rule keeps 0.683 of the gain, stratified 95 % bootstrap interval 0.535 to 0.814 (10,000 resamples, seed 80). The interval lies above 0.5, so the sealed hypothesis is refuted. The half-width of 0.140 is inside the precision floor of 0.15 set before the run.</p>
+      <figure class="sheet">
+        <figcaption>Share rail: one tick per set, grouped by the density of review data kept. The shaded band is the 95 % interval, the solid line the mean, the dashed line the 0.5 test line. The case open in the docket is marked.</figcaption>
+        <div class="scroll-region" role="region" aria-label="Share rail chart" tabindex="0">
+          <div id="rail"></div>
+        </div>
+      </figure>
+      <h3>By density, 5 sets each</h3>
+      <p>The mean share kept is 0.483 at 0.60, 0.614 at 0.65, 0.600 at 0.70, and 0.800 at 0.75, 0.80 and 0.85. The Spearman correlation of the share with density is 0.49 (p = 0.006, 30 sets).</p>
+      <h3>What the average hides, exploratory</h3>
+      <p>In 15 of 30 sets the flattened rule keeps the whole gain, in 7 of 30 it keeps none, and 8 fall between. The 7 sets with share 0.0 have mean gain 0.129 against 0.051 for the 15 sets with share 1.0. Weighted by gain, the flattened rule keeps 0.503 of the total gain. This weighting was chosen after the run and carries no test.</p>
+      <p>A development slice of 6 sets had mean share 0.31 and did not carry over.</p>
+    </section>
+
+    <section id="docket" aria-labelledby="docket-h" tabindex="-1">
+      <h2 id="docket-h">Case docket, 30 sparse interval sets</h2>
+      <p>Pick a set, read its three worst-case values, compare it with a second set, and export a case note. Values are the validated run's output, rounded.</p>
+      <div class="controls">
+        <label>Case A
+          <select id="case-a"></select>
+        </label>
+        <label>Case B
+          <select id="case-b"></select>
+        </label>
+      </div>
+      <div class="scroll-region" role="region" aria-label="Case comparison table" tabindex="0">
+        <table id="cases">
+          <caption>Worst-case utility divided by k, per rule</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col" id="head-a">Case A</th><th scope="col" id="head-b">Case B</th></tr></thead>
+          <tbody id="case-rows"></tbody>
+        </table>
+      </div>
+      <p id="reading" class="reading"></p>
+      <div class="controls">
+        <button id="export" type="button" class="primary">Export case note</button>
+        <button id="play" type="button">Step through the 30 sets</button>
+        <p class="muted">Playback: <span id="playstate">paused</span></p>
+      </div>
+      <p class="muted">The note carries the package version, the data hash and the claim ids. <code>website/tools/check_export.py</code> checks it against the bundled data.</p>
+    </section>
+
+    <section aria-labelledby="more-h">
+      <h2 id="more-h">Details</h2>
+      <details>
+        <summary>Methods and limits</summary>
+        <p>The data are the Swiss NSF 2020 call sparse Manski sets with 353 proposals and k = 106. The cohort is 5 draws at each of 6 densities. The claim covers these sets only. It says nothing about the funder's Bayesian intervals, other datasets or other k. The flattened rule depends on which optimal MERIT vector the solver returns; a different optimal vector could give a different share on the same set, and this was not tested.</p>
+      </details>
+      <details>
+        <summary>Evidence</summary>
+        <p>A clean rerun matched all 30 sets with a maximum difference of 0.0, and the validator passed 18 of 18 checks and rejected 5 of 5 planted corruptions. The validator did not recompute worst-case values from the intervals with an independent oracle.</p>
+      </details>
+      <details>
+        <summary>Sources and licenses</summary>
+        <p>Paper: Goldberg, Fanti, Shah, "A Principled Approach to Randomized Selection under Uncertainty: Applications to Peer Review and Grant Funding", <a href="https://arxiv.org/abs/2506.19083v3">arXiv 2506.19083v3</a>. The authors' code and derived interval files carry no license, so they were read only privately and the method was reimplemented. Swiss NSF vote data: Zenodo record 4531160, CC BY 4.0. Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</p>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "A Principled Approach to Randomized Selection under Uncertainty: Applications to Peer Review and Grant Funding" (Goldberg, Fanti, Shah); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
