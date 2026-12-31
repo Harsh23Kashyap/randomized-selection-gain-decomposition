@@ -8,6 +8,11 @@
   <meta name="description" content="An independent study of MERIT, a randomized selection rule for grant funding: what the paper showed on the Swiss NSF call, what we reproduced, and where the worst-case gain comes from on sparse interval sets.">
   <script type="module" crossorigin src="/randomized-selection-gain-decomposition/assets/main-BhUlOugP.js"></script>
   <link rel="stylesheet" crossorigin href="/randomized-selection-gain-decomposition/assets/main-C8x3IBht.css">
+<style>
+@media (max-width: 500px) {
+  main code { word-break: break-all; }
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -43,9 +48,9 @@
 
     <section aria-labelledby="paper-h">
       <h2 id="paper-h">The paper</h2>
-      <h3>What it set out to do</h3>
+      <h3>What MERIT optimizes</h3>
       <p>Funders and conferences rank proposals with noisy reviews. When two proposals cannot be told apart, the Swiss NSF draws lots among a band of them at the funding line. The paper asks for a rule that picks funding probabilities in a principled way, using only the interval each proposal's quality is known to lie in.</p>
-      <h3>Its method in plain terms</h3>
+      <h3>How MERIT assigns selection probabilities</h3>
       <p>MERIT treats the intervals as the only knowledge. Any ranking consistent with them could be the true one. It chooses the probabilities that maximise the expected share of the true top k funded under the least favourable such ranking, and solves this as a linear program with cutting planes.</p>
       <h3>What we reproduced, Swiss NSF 2020 intervals</h3>
       <p>I reimplemented the separation oracle, the cutting-plane solve and the Swiss NSF rule from the paper's pseudocode, with an open solver in place of the commercial one. The Figure 3b worst-case utilities came out at 0.934, 0.939 and 0.943 for Deterministic, Swiss NSF and MERIT, equal to the paper. The Swiss NSF row of Table 1 matched.</p>
