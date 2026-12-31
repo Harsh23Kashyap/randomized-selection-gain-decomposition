@@ -56,7 +56,7 @@ figcaption { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); m
 [hidden] { display: none !important; }
 .controls label { flex: 1 1 14rem; min-width: 0; display: grid; gap: 4px; font-family: var(--sans); font-size: 0.95rem; }
 .controls .muted { margin: 0; font-family: var(--sans); font-size: 0.95rem; }
-select { background: var(--sheet); color: var(--ink); border: 1px solid var(--rule); padding: 4px 8px; width: 100%; max-width: 100%; }
+select { background: var(--sheet); color: var(--ink); border: 1px solid var(--rule); padding: 4px 8px; width: 100%; max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 table { border-collapse: collapse; background: var(--sheet); width: 100%; }
 caption { text-align: left; font-family: var(--sans); font-size: 0.9rem; color: var(--muted); padding: 0 0 8px; }
 th, td { padding: 8px 12px; border-bottom: 1px solid var(--rule); text-align: left; }
