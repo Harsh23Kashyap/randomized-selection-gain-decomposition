@@ -1,5 +1,7 @@
 # Where MERIT's worst-case gain over the Swiss NSF rule comes from
 
+[Open the interactive study](https://harsh23kashyap.github.io/randomized-selection-gain-decomposition/)
+
 This is an independent study of one paper: Goldberg, Fanti, Shah, "A Principled Approach to Randomized Selection under Uncertainty: Applications to Peer Review and Grant Funding", arXiv 2506.19083v3 (https://arxiv.org/abs/2506.19083v3, CC BY 4.0). The paper proposes MERIT, a randomized selection rule that maximizes worst-case expected utility when each proposal's quality is known only as an interval.
 
 ## Question
